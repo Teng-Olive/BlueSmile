@@ -1,6 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is a Next.js landing page for a family dentist, styled with Tailwind CSS.
 
 ## Getting Started
+
+1) Install dependencies
+npm install
+npm install resend
+```
+
+2) Environment variables
+
+Create `.env.local` in the project root:
+
+```
+RESEND_API_KEY=your_resend_api_key_here
+```
+
+3) Images
+
+Copy your assets:
+
+- From `D:\Dentist web\dentist images` to `public/dentist/`
+- From `D:\Dentist web\people` to `public/people/`
+
+Update component image paths if your filenames differ.
 
 First, run the development server:
 
@@ -16,11 +38,16 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Main sections live in `src/components/` and are composed in `src/app/page.tsx`.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+## Deploy (Vercel)
+
+1) Push this repo to GitHub.
+2) Import the repo in Vercel.
+3) Set Environment Variable `RESEND_API_KEY` in Vercel Project Settings.
+4) Deploy.
 
 To learn more about Next.js, take a look at the following resources:
 
