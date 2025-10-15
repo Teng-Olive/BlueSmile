@@ -13,7 +13,9 @@ export default function Hero() {
     setOk(null);
     setError(null);
 
-    const form = new FormData(e.currentTarget);
+    // Capture the form element before any awaits
+    const formEl = e.currentTarget as HTMLFormElement;
+    const form = new FormData(formEl);
     const body = Object.fromEntries(form.entries());
 
     try {
@@ -30,7 +32,8 @@ export default function Hero() {
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "Failed to send");
       setOk(true);
-      (e.currentTarget as HTMLFormElement).reset();
+      // Use captured element to avoid null currentTarget after awaits
+      formEl.reset();
     } catch (err: unknown) {
       setOk(false);
       const message = err instanceof Error ? err.message : "Unexpected error";
