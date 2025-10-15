@@ -31,9 +31,10 @@ export default function Hero() {
       if (!res.ok || !data.ok) throw new Error(data.error || "Failed to send");
       setOk(true);
       (e.currentTarget as HTMLFormElement).reset();
-    } catch (err: any) {
+    } catch (err: unknown) {
       setOk(false);
-      setError(err.message);
+      const message = err instanceof Error ? err.message : "Unexpected error";
+      setError(message);
     } finally {
       setLoading(false);
     }

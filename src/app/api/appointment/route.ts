@@ -37,8 +37,9 @@ export async function POST(req: Request) {
       text: `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\n\nMessage:\n${message}`,
     });
     return NextResponse.json({ ok: true, id: result.data?.id });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("[appointment] error:", err);
-    return NextResponse.json({ ok: false, error: err.message }, { status: 500 });
+    const message = err instanceof Error ? err.message : "Unexpected server error";
+    return NextResponse.json({ ok: false, error: message }, { status: 500 });
   }
 }

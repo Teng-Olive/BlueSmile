@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function Testimonials() {
   const items = [
     { name: "Sarah K.", text: "Professional and kind. My kids love visiting!", img: "/people/alexandr-podvalny-tE7_jvK-_YU-unsplash.jpg" },
@@ -16,7 +18,7 @@ export default function Testimonials() {
             <div key={t.name} className="border border-blue-100 rounded-lg p-6">
               <div className="flex items-center gap-3">
                 {/* Use your own images in public/people */}
-                <img src={t.img} alt={t.name} className="h-12 w-12 rounded-full object-cover border" />
+                <Image src={t.img} alt={t.name} width={48} height={48} className="rounded-full object-cover border" />
                 <div>
                   <div className="font-semibold text-blue-800">{t.name}</div>
                   <div className="text-sm text-blue-700/80">Patient</div>
